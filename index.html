@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투두리스트</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 투두리스트</h1>
+        </header>
+
+        <!-- 뷰 전환 버튼 -->
+        <div class="view-toggle">
+            <button id="listViewBtn" class="view-btn active">리스트 보기</button>
+            <button id="calendarViewBtn" class="view-btn">달력 보기</button>
+        </div>
+
+        <!-- 할 일 입력 폼 -->
+        <div class="input-section">
+            <input type="text" id="todoInput" placeholder="할 일을 입력하세요...">
+            <input type="date" id="dateInput">
+            <button id="addBtn" class="add-btn">추가</button>
+        </div>
+
+        <!-- 리스트 뷰 -->
+        <div id="listView" class="list-view active">
+            <div id="todoList" class="todo-list"></div>
+        </div>
+
+        <!-- 달력 뷰 -->
+        <div id="calendarView" class="calendar-view">
+            <div class="calendar-header">
+                <button id="prevMonth" class="month-nav">◀</button>
+                <h2 id="currentMonth"></h2>
+                <button id="nextMonth" class="month-nav">▶</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div class="weekday">일</div>
+                <div class="weekday">월</div>
+                <div class="weekday">화</div>
+                <div class="weekday">수</div>
+                <div class="weekday">목</div>
+                <div class="weekday">금</div>
+                <div class="weekday">토</div>
+            </div>
+            <div class="calendar-grid" id="calendarDays"></div>
+        </div>
+    </div>
+
+    <!-- 수정 모달 -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>할 일 수정</h3>
+            <input type="text" id="editInput" placeholder="할 일 내용">
+            <input type="date" id="editDateInput">
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="save-btn">저장</button>
+                <button id="cancelEditBtn" class="cancel-btn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

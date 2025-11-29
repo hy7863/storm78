@@ -1,0 +1,499 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pastel-pink: #FFD3E1;
+    --pastel-blue: #C7EEFF;
+    --pastel-purple: #E0C3FC;
+    --pastel-yellow: #FFF8DC;
+    --pastel-green: #D4F1D4;
+    --pastel-peach: #FFDAB9;
+    --text-dark: #4A4A4A;
+    --text-light: #6B6B6B;
+    --white: #FFFFFF;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-purple) 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px var(--shadow);
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+/* 뷰 전환 버튼 */
+.view-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.view-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background: var(--white);
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow);
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+    color: var(--white);
+}
+
+/* 입력 섹션 */
+.input-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+#todoInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px 20px;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    background: var(--white);
+}
+
+#todoInput:focus {
+    outline: none;
+    border-color: var(--pastel-purple);
+    box-shadow: 0 0 0 3px rgba(224, 195, 252, 0.3);
+}
+
+#dateInput {
+    padding: 15px 20px;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    font-size: 1em;
+    background: var(--white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#dateInput:focus {
+    outline: none;
+    border-color: var(--pastel-purple);
+}
+
+.add-btn {
+    padding: 15px 40px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+    color: var(--white);
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(224, 195, 252, 0.5);
+}
+
+/* 리스트 뷰 */
+.list-view,
+.calendar-view {
+    display: none;
+}
+
+.list-view.active,
+.calendar-view.active {
+    display: block;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.todo-item {
+    background: linear-gradient(135deg, var(--pastel-yellow), var(--pastel-peach));
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px var(--shadow);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.todo-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px var(--shadow);
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-text {
+    font-size: 1.1em;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.todo-date {
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+.todo-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.edit-btn {
+    background: var(--pastel-blue);
+    color: var(--text-dark);
+}
+
+.delete-btn {
+    background: var(--pastel-pink);
+    color: var(--white);
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+/* 달력 뷰 */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.calendar-header h2 {
+    font-size: 1.8em;
+    color: var(--text-dark);
+}
+
+.month-nav {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+    color: var(--white);
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+.month-nav:hover {
+    transform: scale(1.1);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.weekday {
+    text-align: center;
+    font-weight: 600;
+    padding: 15px;
+    background: var(--pastel-purple);
+    color: var(--white);
+    border-radius: 10px;
+    font-size: 1em;
+}
+
+.weekday:first-child {
+    background: linear-gradient(135deg, #ff6b9d, #ffa6c1);
+    color: var(--white);
+}
+
+.weekday:last-child {
+    background: linear-gradient(135deg, #6ba3ff, #a6c9ff);
+    color: var(--white);
+}
+
+.calendar-day {
+    min-height: 120px;
+    padding: 10px;
+    background: var(--white);
+    border-radius: 15px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-day:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px var(--shadow);
+    border-color: var(--pastel-purple);
+}
+
+.calendar-day.other-month {
+    opacity: 0.3;
+}
+
+.calendar-day.today {
+    background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+    color: var(--white);
+    border-color: var(--pastel-purple);
+}
+
+.day-number {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+}
+
+.calendar-day.sunday .day-number {
+    color: #ff4757;
+}
+
+.calendar-day.saturday .day-number {
+    color: #5352ed;
+}
+
+.calendar-day.today.sunday .day-number,
+.calendar-day.today.saturday .day-number {
+    color: var(--white);
+}
+
+.day-todos {
+    font-size: 0.85em;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.day-todo-item {
+    background: var(--pastel-yellow);
+    padding: 5px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-dark);
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+.calendar-day.today .day-todo-item {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px var(--shadow);
+    min-width: 400px;
+    animation: modalSlide 0.3s ease;
+}
+
+@keyframes modalSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 1.5em;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--border);
+    border-radius: 15px;
+    font-size: 1em;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: var(--pastel-purple);
+    box-shadow: 0 0 0 3px rgba(224, 195, 252, 0.3);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.save-btn,
+.cancel-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, var(--pastel-green), var(--pastel-blue));
+    color: var(--white);
+}
+
+.cancel-btn {
+    background: var(--pastel-pink);
+    color: var(--white);
+}
+
+.save-btn:hover,
+.cancel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .calendar-day {
+        min-height: 80px;
+        font-size: 0.9em;
+    }
+
+    .modal-content {
+        min-width: 90%;
+        padding: 20px;
+    }
+
+    .day-todos {
+        font-size: 0.75em;
+    }
+}
+
+@media (max-width: 480px) {
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        min-height: 60px;
+        padding: 5px;
+    }
+
+    .day-number {
+        font-size: 0.9em;
+    }
+}
+
